@@ -1,13 +1,20 @@
+import 'dotenv/config';
 import pg from 'pg';
 import bcrypt from 'bcrypt';
 const { Pool } = pg;
+
+if (!process.env.DATABASE_URL || !process.env.SEED_STUDENT_PASSWORD) {
+  console.error('Set DATABASE_URL and SEED_STUDENT_PASSWORD in the environment or server/.env before running this script.');
+  process.exit(1);
+}
+
 const pool = new Pool({
-  connectionString: 'postgresql://postgres:REMOVED@campusfind-db.cr88kq62a0lq.ap-south-1.rds.amazonaws.com:5432/campusfind',
+  connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
 
 async function run() {
-  const hash = await bcrypt.hash('REMOVED', 10);
+  const hash = await bcrypt.hash(process.env.SEED_STUDENT_PASSWORD, 10);
   const res = await pool.query(
     "INSERT INTO users (email, password_hash, full_name, student_id, department, role) " +
     "VALUES ('rahul.patil@somaiya.edu', $1, 'Rahul Patil', '2023-IT-044', 'Information Technology', 'student') " +

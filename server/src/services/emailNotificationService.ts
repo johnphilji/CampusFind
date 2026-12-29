@@ -278,7 +278,7 @@ http://43.205.113.108:5000/
       secure: false,
       auth: {
         user: process.env.SMTP_USER || 'campusfind.alerts@gmail.com',
-        pass: process.env.SMTP_PASS || 'REMOVED',
+        pass: process.env.SMTP_PASS || '',
       },
       tls: { rejectUnauthorized: false }
     });
