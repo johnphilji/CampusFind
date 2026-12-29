@@ -30,6 +30,7 @@ dist-ssr
 server/.env
 server/.env.*
 !server/.env.example
+*.pem
 
 # Build outputs
 server/dist

@@ -1,15 +1,22 @@
+import 'dotenv/config';
 import pg from 'pg';
 import bcrypt from 'bcrypt';
 
 const { Pool } = pg;
+
+if (!process.env.DATABASE_URL || !process.env.SEED_ADMIN_PASSWORD) {
+  console.error('Set DATABASE_URL and SEED_ADMIN_PASSWORD in the environment or server/.env before running this script.');
+  process.exit(1);
+}
+
 const pool = new Pool({
-  connectionString: 'postgresql://postgres:CampusFind2026SecurePass@campusfind-db.cr88kq62a0lq.ap-south-1.rds.amazonaws.com:5432/campusfind',
+  connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
 
 async function createAdmin() {
   const email = 'admin@somaiya.edu';
-  const password = 'AdminDesk123!';
+  const password = process.env.SEED_ADMIN_PASSWORD;
   const fullName = 'Campus Administrator';
   const studentId = 'ADMIN-001';
   const department = 'Security & Campus Administration';
