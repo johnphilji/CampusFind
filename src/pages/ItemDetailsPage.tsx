@@ -53,6 +53,7 @@ export const ItemDetailsPage: React.FC = () => {
   const [verificationMethod, setVerificationMethod] = useState<VerificationMethod>('Unique Markings');
   const [isClaimSubmitting, setIsClaimSubmitting] = useState(false);
   const [claimSuccess, setClaimSuccess] = useState(false);
+  const [claimErrorMessage, setClaimErrorMessage] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
   // Sighting / Ping modal state for lost items
@@ -81,8 +82,6 @@ export const ItemDetailsPage: React.FC = () => {
   const relatedItems = items
     .filter(i => i.id !== item.id && (i.category === item.category || i.location === item.location))
     .slice(0, 2);
-
-  const [claimErrorMessage, setClaimErrorMessage] = useState<string | null>(null);
 
   const handleClaimSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
