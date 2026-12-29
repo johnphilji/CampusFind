@@ -1,7 +1,14 @@
+import 'dotenv/config';
 import pg from 'pg';
 const { Pool } = pg;
+
+if (!process.env.DATABASE_URL) {
+  console.error('Set DATABASE_URL in the environment or server/.env before running this script.');
+  process.exit(1);
+}
+
 const pool = new Pool({
-  connectionString: 'postgresql://postgres:REMOVED@campusfind-db.cr88kq62a0lq.ap-south-1.rds.amazonaws.com:5432/campusfind',
+  connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
 

@@ -1,14 +1,24 @@
+import { randomBytes } from 'crypto';
 import bcrypt from 'bcrypt';
 import { pool } from './index.js';
 import { setupDatabase } from './setup.js';
+
+// Deploy scripts run this seed in production, so there is no built-in default
+// password: an account seeded without one gets a random password nobody knows.
+function seedPassword(envName: string): string {
+  const value = process.env[envName];
+  if (value) return value;
+  console.warn(`⚠️ ${envName} is not set. A newly created seed account will get a random, unknown password.`);
+  return randomBytes(32).toString('base64url');
+}
 
 export async function seedDatabase() {
   console.log('🌱 Seeding database with fictional development records...');
   await setupDatabase();
 
   const saltRounds = 10;
-  const studentPasswordHash = await bcrypt.hash('REMOVED', saltRounds);
-  const adminPasswordHash = await bcrypt.hash('REMOVED', saltRounds);
+  const studentPasswordHash = await bcrypt.hash(seedPassword('SEED_STUDENT_PASSWORD'), saltRounds);
+  const adminPasswordHash = await bcrypt.hash(seedPassword('SEED_ADMIN_PASSWORD'), saltRounds);
 
   // 1. Seed Users
   const user1Res = await pool.query(
